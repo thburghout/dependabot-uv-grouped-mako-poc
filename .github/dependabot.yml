@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    # Version updates disabled; security updates ignore this limit.
+    open-pull-requests-limit: 0
+    # Grouped security updates with a catch-all pattern. This routes the
+    # uv updater through the same "Starting grouped update job" code path
+    # where the pip-equivalent PoC reproduces a name-casing bug.
+    groups:
+      uv-grouped-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
